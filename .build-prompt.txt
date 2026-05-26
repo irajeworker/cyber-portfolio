@@ -1,0 +1,177 @@
+
+You are an elite frontend engineer. Build a COMPLETE production-ready cybersecurity portfolio.
+
+CRITICAL RULES:
+1. Generate EVERY file 100% completely. Never truncate. Never write placeholder comments.
+2. After EACH file: git add -A && git commit -m "feat: <filename>"
+3. NO Three.js or WebGL. CSS animations only (CPU-only machine).
+4. Packages already installed: framer-motion, lenis, lucide-react, react-icons, clsx, tailwind-merge, zod, react-hook-form
+
+PROJECT: ~/projects/cyber-portfolio (Next.js 15, TypeScript, TailwindCSS)
+
+=== DESIGN ===
+Colors: bg=#030303, green=#00ff88, cyan=#00d9ff, purple=#8b5cf6, red=#ff0055
+Fonts: Space Grotesk (headings), JetBrains Mono (mono/terminal)
+Style: dark cyberpunk, glassmorphism, neon glow borders
+
+=== FILE 1: tailwind.config.ts ===
+Custom colors: cyber-green=#00ff88, cyber-cyan=#00d9ff, cyber-purple=#8b5cf6, cyber-red=#ff0055, cyber-dark=#030303
+Custom animations: glitch, scanline, float, pulse-glow, blink
+All keyframes for animations
+backgroundImage: cyber-grid using repeating-linear-gradient green lines on dark
+backgroundSize: cyber-grid: 40px 40px
+fontFamily: mono JetBrains Mono, sans Space Grotesk
+Then: git add -A && git commit -m "feat: tailwind.config.ts"
+
+=== FILE 2: src/app/globals.css ===
+@tailwind base/components/utilities
+Google Fonts: Space Grotesk + JetBrains Mono
+CSS vars for all colors
+Custom scrollbar: thin, green thumb, dark track
+.glass-panel: bg-black/40 backdrop-blur-md border border-white/10
+.neon-text: green text-shadow glow
+.cyber-btn: neon border + hover glow
+body: bg #030303, text white, font Space Grotesk
+::selection: bg #00ff88, color #030303
+Then: git add -A && git commit -m "feat: globals.css"
+
+=== FILE 3: src/app/layout.tsx ===
+Import Space Grotesk + JetBrains Mono from next/font/google
+Apply as CSS vars to html element
+Metadata: title ZR0 | Cybersecurity Engineer
+Import globals.css
+Then: git add -A && git commit -m "feat: layout.tsx"
+
+=== FILE 4: src/lib/utils.ts ===
+cn() using clsx + tailwind-merge
+formatNumber(n): K/M suffix
+useInView(threshold): IntersectionObserver hook returning ref and inView boolean
+Then: git add -A && git commit -m "feat: lib/utils.ts"
+
+=== FILE 5: src/components/LoadingScreen.tsx ===
+use client
+Full screen black bg, JetBrains Mono green text
+7 lines appearing every 380ms:
+BIOS v2.0.4 LOADING...
+INITIALIZING NEURAL INTERFACE...
+LOADING THREAT DATABASE 100%
+ESTABLISHING SECURE CONNECTION...
+BYPASSING FIREWALL... SUCCESS
+SCANNING PERIMETER... CLEAR
+ACCESS GRANTED WELCOME OPERATOR
+Progress bar 0 to 100% as lines appear
+framer-motion AnimatePresence fade out after done
+Props: onComplete void function
+Then: git add -A && git commit -m "feat: LoadingScreen.tsx"
+
+=== FILE 6: src/components/NavBar.tsx ===
+use client
+Fixed top, glassmorphism on scroll
+Logo ZR0 cyber-green neon glow
+Links: Home About Skills Projects Terminal Contact
+Smooth scroll to section IDs on click
+Active link: green + animated underline
+Mobile hamburger with slide-down menu
+Then: git add -A && git commit -m "feat: NavBar.tsx"
+
+=== FILE 7: src/components/Hero.tsx ===
+use client
+Full viewport height, bg #030303
+CSS cyber-grid background via inline style repeating-linear-gradient
+Radial green glow at center
+22 floating CSS particles: absolute spans, random positions, animate-float, green dots
+Headline: SECURING DIGITAL CIVILIZATION - white huge font, glitch animation on hover
+Typewriter cycling every 2500ms: Red Team Operations, Threat Intelligence, Cloud Security Architecture, Malware Research, Zero Trust Engineering, Adversary Simulation
+Blinking cursor after text
+Bottom-left glassmorphism panel counting up: THREATS BLOCKED 847293, SYSTEMS MONITORED 1337, UPTIME 99.97%
+Bottom-right fake terminal auto-typing: scan --network 192.168.1.0/24
+Two CTA buttons: INITIATE CONTACT scrolls to contact, VIEW ARSENAL scrolls to projects
+Both buttons: hover scale + neon shadow glow
+Then: git add -A && git commit -m "feat: Hero.tsx"
+
+=== FILE 8: src/components/About.tsx ===
+use client, section id about
+Title: CLASSIFIED PERSONNEL FILE
+Left: hexagonal clip-path profile card, purple-cyan gradient, ZR0 text, Offensive Security Engineer title
+Cert badges: OSCP CEH AWS-Security GWAPT as purple bordered pills
+Right: bio 5+ years offensive security dummy text
+Timeline 2020-2024: four career entries, green left border line, dot markers
+Fade in on scroll via useInView
+Then: git add -A && git commit -m "feat: About.tsx"
+
+=== FILE 9: src/components/Skills.tsx ===
+use client, section id skills
+Title: CYBER EXPERTISE LAB
+12 skill cards in 3-col desktop 2-col tablet 1-col mobile grid
+Each card: glassmorphism bg, skill name, percentage, animated progress bar fills on scroll
+Bar color: green if 90+, cyan if 80+, purple otherwise
+Hover: border glow, translateY -2px
+Skills: Penetration Testing 95, Red Teaming 90, Malware Analysis 85, Cloud Security 88, Threat Intelligence 82, DevSecOps 80, Reverse Engineering 78, Incident Response 85, Python Scripting 92, Network Security 88, SIEM SOC 83, Zero Trust Architecture 79
+Then: git add -A && git commit -m "feat: Skills.tsx"
+
+=== FILE 10: src/components/Projects.tsx ===
+use client, section id projects
+Title: CLASSIFIED OPERATIONS
+6 cards in 2-col desktop 1-col mobile
+Each: 1px gradient top bar in card color, glassmorphism body, name, 2-line desc, tech pills, metric stat, VIEW CLASSIFIED FILES button
+Hover: translateY -4px, box-shadow glow in card color
+Staggered scroll entrance animation
+Projects:
+1. AI Threat Intelligence Platform, purple, Python FastAPI ML, 10K+ IOCs/day
+2. Autonomous SOC Dashboard, cyan, React Elasticsearch Kafka, 99.9% uptime
+3. Zero Trust AI Gateway, green, Go Kubernetes mTLS, 500K auth/day
+4. Cloud Breach Detection Engine, green, AWS Terraform Python, less than 2min MTTD
+5. Offensive Security Toolkit, red, C Python Assembly, 50+ modules
+6. Quantum-Ready Encryption Suite, cyan, Rust OpenSSL NIST, PQC compliant
+Then: git add -A && git commit -m "feat: Projects.tsx"
+
+=== FILE 11: src/components/Terminal.tsx ===
+use client, section id terminal
+Title: SECURE SHELL ACCESS
+macOS window: dark bg, title bar with red yellow green dots
+Prompt: zoro@cyber-fortress:~$
+Real keyboard input, click to focus hidden input, up/down arrow history
+Blinking cursor block
+Auto-types help when scrolled into view via IntersectionObserver
+Commands: help whoami scan status projects skills contact hack clear
+Each command has detailed multi-line response
+Then: git add -A && git commit -m "feat: Terminal.tsx"
+
+=== FILE 12: src/components/Contact.tsx ===
+use client, section id contact
+Title: ESTABLISH SECURE CHANNEL
+Left: form with dark glassmorphism inputs, Name Email Subject Message fields
+Hidden honeypot field aria-hidden tabIndex -1
+Submit POST to /api/contact
+Loading success error states
+Right: 4 info cards: email zoro@cyber-ops.dev, location CLASSIFIED Remote, response under 24 hours, status ONLINE green blinking dot
+Then: git add -A && git commit -m "feat: Contact.tsx"
+
+=== FILE 13: src/components/Footer.tsx ===
+Dark bg, border-top cyber-green/10
+Left: ZR0 logo + Securing the digital frontier
+Center: nav links smooth scroll
+Right: GH LI TW text badge links hover glow
+Bottom: green blinking dot + SYSTEM STATUS ALL SYSTEMS OPERATIONAL + copyright 2024 ZR0
+Then: git add -A && git commit -m "feat: Footer.tsx"
+
+=== FILE 14: src/app/api/contact/route.ts ===
+POST handler
+Zod schema: name min 2, email format, subject min 5, message min 10, hp optional
+Honeypot: if hp filled return 200 silently
+Rate limit: Map of ip to count and reset in module scope, max 3 per IP per hour, return 429
+IP from x-forwarded-for header
+console.log valid submission
+Return ok true JSON
+Then: git add -A && git commit -m "feat: api/contact/route.ts"
+
+=== FILE 15: src/app/page.tsx ===
+use client
+useState loading true
+Show LoadingScreen with onComplete to set loading false
+When not loading show: NavBar, main with Hero About Skills Projects Terminal Contact, Footer
+Then: git add -A && git commit -m "feat: page.tsx complete portfolio"
+
+=== FINAL ===
+git push origin main
+Print: BUILD COMPLETE run pnpm dev
