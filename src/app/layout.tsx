@@ -1,34 +1,27 @@
-"use client";
-
-import { Space_Grotesk } from "next/font/google";
-import { JetBrains_Mono } from "next/font/google";
-import "@/app/globals.css";
+import type { Metadata } from "next";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import ClientLayout from "@/components/ClientLayout";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
-  weight: ["300", "400", "500", "600", "700"],
 });
-
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
-  weight: ["300", "400", "500", "600", "700"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "ZR0 | Cybersecurity Engineer",
-  description: "Elite cybersecurity engineer specializing in offensive security, threat intelligence, and cloud security architecture.",
+  description: "Elite cybersecurity engineer specializing in offensive security, threat intelligence, and cloud defense.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans`}>        {children}
+    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+      <body className="bg-black text-white font-sans">
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );
