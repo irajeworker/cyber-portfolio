@@ -1,115 +1,88 @@
 "use client";
-
 import { useState, useEffect } from "react";
-import Link from "next/link";
+
+const LINKS = ["Home","About","Skills","Projects","Terminal","Contact"];
 
 export default function NavBar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("Home");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const fn = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setIsMenuOpen(false);
+  const go = (id: string) => {
+    document.getElementById(id.toLowerCase())?.scrollIntoView({behavior:"smooth"});
+    setActive(id); setOpen(false);
   };
 
-  const navItems = [
-    { name: "Home", id: "hero" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Projects", id: "projects" },
-    { name: "Terminal", id: "terminal" },
-    { name: "Contact", id: "contact" },
-  ];
-
   return (
-    <nav
-      className={`fixed top-0 w-full z-40 transition-all duration-300 ${isScrolled ? "bg-cyber-dark/70 backdrop-blur-md border-b border-white/10" : "bg-transparent"}`}
-    >
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <Link href="#hero" className="text-2xl font-bold text-cyber-green neon-text">
-          ZR0
-        </Link>
-        
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(item.id);
-              }}
-              className="text-white hover:text-cyber-green transition-colors relative group"
-            >
-              {item.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-green group-hover:w-full transition-all duration-300"></span>
-            </Link>
+    <nav style={{
+      position:"fixed", top:0, left:0, right:0, zIndex:1000,
+      transition:"all 0.3s",
+      background: scrolled ? "rgba(3,3,3,0.92)" : "transparent",
+      backdropFilter: scrolled ? "blur(12px)" : "none",
+      borderBottom: scrolled ? "1px solid rgba(0,255,136,0.15)" : "1px solid transparent",
+    }}>
+      <div style={{maxWidth:"1200px", margin:"0 auto", padding:"0 1.5rem", height:"64px", display:"flex", alignItems:"center", justifyContent:"space-between"}}>
+        {/* Logo */}
+        <span className="mono" style={{
+          fontSize:"1.4rem", fontWeight:700,
+          color:"var(--cyber-green)",
+          textShadow:"0 0 15px rgba(0,255,136,0.7)",
+          cursor:"pointer",
+        }} onClick={() => go("Home")}>ZR0</span>
+
+        {/* Desktop links */}
+        <ul style={{display:"flex", gap:"2rem", listStyle:"none", margin:0, padding:0}}>
+          {LINKS.map(l => (
+            <li key={l} style={{display:"none"}} className="desktop-nav-item">
+              <button onClick={() => go(l)} className="mono" style={{
+                background:"none", border:"none", cursor:"pointer",
+                fontSize:"0.8rem", letterSpacing:"0.1em",
+                color: active===l ? "var(--cyber-green)" : "rgba(255,255,255,0.5)",
+                transition:"color 0.2s",
+                position:"relative", padding:"4px 0",
+              }}>
+                {l.toUpperCase()}
+                {active===l && <span style={{
+                  position:"absolute", bottom:0, left:0, right:0,
+                  height:"1px", background:"var(--cyber-green)",
+                  boxShadow:"0 0 6px var(--cyber-green)",
+                }}/>}
+              </button>
+            </li>
           ))}
-        </div>
-        
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-white focus:outline-none"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {isMenuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
-        </button>
+        </ul>
+
+        {/* Mobile hamburger */}
+        <button onClick={() => setOpen(!open)} className="mono" style={{
+          background:"none", border:"1px solid rgba(0,255,136,0.3)", color:"var(--cyber-green)",
+          padding:"0.4rem 0.8rem", cursor:"pointer", fontSize:"1rem",
+        }}>{open ? "✕" : "☰"}</button>
       </div>
-      
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-cyber-dark/90 backdrop-blur-md border-t border-white/10">
-          <div className="container mx-auto px-4 py-2 flex flex-col space-y-3">
-            {navItems.map((item) => (
-              <Link
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.id);
-                }}
-                className="py-2 text-white hover:text-cyber-green transition-colors"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+
+      {/* Nav links row (works on all screens) */}
+      <div style={{
+        display:"flex", gap:"0", borderTop:"1px solid rgba(0,255,136,0.08)",
+        background:"rgba(3,3,3,0.95)",
+      }}>
+        {LINKS.map(l => (
+          <button key={l} onClick={() => go(l)} className="mono" style={{
+            flex:1, background:"none", border:"none", cursor:"pointer",
+            fontSize:"0.7rem", letterSpacing:"0.15em",
+            color: active===l ? "var(--cyber-green)" : "rgba(255,255,255,0.4)",
+            padding:"0.6rem 0",
+            borderBottom: active===l ? "2px solid var(--cyber-green)" : "2px solid transparent",
+            transition:"all 0.2s",
+          }}>
+            {l.toUpperCase()}
+          </button>
+        ))}
+      </div>
     </nav>
   );
 }

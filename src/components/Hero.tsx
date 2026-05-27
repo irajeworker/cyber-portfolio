@@ -1,164 +1,151 @@
 "use client";
+import { useEffect, useState, useRef } from "react";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+const ROLES = ["Red Team Operations","Threat Intelligence","Cloud Security Architecture","Malware Research","Zero Trust Engineering","Adversary Simulation"];
 
 export default function Hero() {
-  const [currentTextIndex, setCurrentTextIndex] = useState(0);
-  const [isBlinking, setIsBlinking] = useState(true);
-  
-  const texts = [
-    "Red Team Operations",
-    "Threat Intelligence",
-    "Cloud Security Architecture",
-    "Malware Research",
-    "Zero Trust Engineering",
-    "Adversary Simulation",
-  ];
-  
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [stats, setStats] = useState({ threats: 0, systems: 0 });
+  const CMD = "scan --network 192.168.1.0/24";
+
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTextIndex((prev) => (prev + 1) % texts.length);
-      setIsBlinking(false);
-      setTimeout(() => setIsBlinking(true), 500);
-    }, 2500);
-    
-    return () => clearInterval(interval);
-  }, [texts.length]);
-  
+    const iv = setInterval(() => setRoleIdx(i => (i+1) % ROLES.length), 2800);
+    return () => clearInterval(iv);
+  }, []);
+
+  useEffect(() => {
+    let i = 0;
+    const iv = setInterval(() => {
+      setTyped(CMD.slice(0, i));
+      i++;
+      if (i > CMD.length) clearInterval(iv);
+    }, 80);
+    return () => clearInterval(iv);
+  }, []);
+
+  useEffect(() => {
+    let t = 0, s = 0;
+    const iv = setInterval(() => {
+      t = Math.min(t + 10923, 847293);
+      s = Math.min(s + 17, 1337);
+      setStats({ threats: t, systems: s });
+      if (t >= 847293) clearInterval(iv);
+    }, 20);
+    return () => clearInterval(iv);
+  }, []);
+
+  const particles = Array.from({length: 22}, (_, i) => ({
+    id: i, top: `${5 + Math.random()*90}%`, left: `${5 + Math.random()*90}%`,
+    delay: `${Math.random()*4}s`, size: Math.random() > 0.5 ? "2px" : "3px",
+    opacity: 0.3 + Math.random() * 0.4,
+  }));
+
   return (
-    <section id="hero" className="min-h-screen relative overflow-hidden">
-      {/* Cyber grid background */}
-      <div 
-        className="absolute inset-0 cyber-grid-bg"
-        style={{
-          backgroundImage: "repeating-linear-gradient(0deg, #00ff88, #00ff88 1px, transparent 1px, transparent 40px), repeating-linear-gradient(90deg, #00ff88, #00ff88 1px, transparent 1px, transparent 40px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-      
-      {/* Radial green glow */}
-      <div className="absolute inset-0 bg-gradient-to-r from-cyber-green/10 to-transparent"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-cyber-green/10 to-transparent"></div>
-      
-      {/* Floating particles */}
-      {Array.from({ length: 22 }).map((_, i) => (
-        <motion.span
-          key={i}
-          className="absolute w-1 h-1 bg-cyber-green rounded-full"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-          animate={{
-            y: [0, -20, 0],
-            x: [0, Math.random() * 20 - 10, 0],
-          }}
-          transition={{
-            duration: 3 + Math.random() * 2,
-            repeat: Infinity,
-            delay: Math.random() * 2,
-          }}
-        />
+    <section id="home" style={{
+      minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center",
+      position:"relative", overflow:"hidden",
+      background:"radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,255,136,0.03) 0%, #030303 70%)",
+      backgroundImage:"linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px)",
+      backgroundSize:"40px 40px",
+    }}>
+      {/* Particles */}
+      {particles.map(p => (
+        <span key={p.id} className="animate-float" style={{
+          position:"absolute", borderRadius:"50%",
+          background:"var(--cyber-green)", width:p.size, height:p.size,
+          top:p.top, left:p.left, animationDelay:p.delay, opacity:p.opacity,
+          pointerEvents:"none",
+        }}/>
       ))}
-      
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 text-center">
-        <motion.h1 
-          className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 max-w-4xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          whileHover={{ animation: "glitch 0.5s infinite" }}
-        >
-          SECURING DIGITAL CIVILIZATION
-        </motion.h1>
-        
-        <motion.div 
-          className="text-2xl md:text-3xl font-medium text-white mb-8 max-w-2xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <span className="inline-block">
-            {texts[currentTextIndex]}
+
+      {/* Center radial glow */}
+      <div style={{
+        position:"absolute", inset:0, pointerEvents:"none",
+        background:"radial-gradient(ellipse 40% 30% at 50% 50%, rgba(0,255,136,0.06) 0%, transparent 70%)",
+      }}/>
+
+      {/* Main content */}
+      <div style={{position:"relative", zIndex:10, textAlign:"center", padding:"0 1.5rem", maxWidth:"900px"}}>
+        <p className="mono" style={{color:"var(--cyber-green)", fontSize:"0.75rem", letterSpacing:"0.3em", marginBottom:"1.5rem"}}>
+          [ SYSTEM ONLINE — SECURE CONNECTION ESTABLISHED ]
+        </p>
+
+        <h1 style={{
+          fontSize:"clamp(2.5rem, 7vw, 5.5rem)", fontWeight:800, color:"white",
+          lineHeight:1.1, marginBottom:"1.5rem", letterSpacing:"-0.02em",
+          textShadow:"0 0 40px rgba(0,255,136,0.1)",
+          cursor:"default",
+        }}
+          onMouseEnter={e => e.currentTarget.style.animation="glitch 0.5s ease"}
+          onMouseLeave={e => e.currentTarget.style.animation="none"}>
+          SECURING<br/>
+          <span style={{color:"var(--cyber-green)", textShadow:"0 0 30px rgba(0,255,136,0.5)"}}>
+            DIGITAL CIVILIZATION
           </span>
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={currentTextIndex}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.3 }}
-            />
-          </AnimatePresence>
-          <span className={`inline-block ml-1 ${isBlinking ? "opacity-100" : "opacity-0"}`}>|</span>
-        </motion.div>
-        
-        {/* Stats panel */}
-        <motion.div 
-          className="glass-panel rounded-xl p-6 mb-12 max-w-2xl w-full"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-            <div>
-              <div className="text-3xl font-bold text-cyber-green">847,293</div>
-              <div className="text-gray-300">THREATS BLOCKED</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-cyber-cyan">1,337</div>
-              <div className="text-gray-300">SYSTEMS MONITORED</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-cyber-purple">99.97%</div>
-              <div className="text-gray-300">UPTIME</div>
-            </div>
-          </div>
-        </motion.div>
-        
-        {/* Terminal */}
-        <motion.div 
-          className="glass-panel rounded-xl p-4 mb-12 max-w-2xl w-full font-mono text-sm"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <div className="flex space-x-2 mb-2">
-            <div className="w-3 h-3 rounded-full bg-red-500"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500"></div>
-          </div>
-          <div className="text-cyber-green">zoro@cyber-fortress:~$ scan --network 192.168.1.0/24</div>
-          <div className="text-gray-400 mt-1">Starting network scan...</div>
-        </motion.div>
-        
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4">
-          <motion.button
-            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            className="cyber-btn px-8 py-3 text-lg font-medium text-cyber-green border-cyber-green hover:border-cyber-green/50"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-          >
+        </h1>
+
+        {/* Typewriter */}
+        <div style={{height:"2rem", display:"flex", alignItems:"center", justifyContent:"center", marginBottom:"2.5rem"}}>
+          <span className="mono" style={{color:"var(--cyber-cyan)", fontSize:"1.1rem"}}>
+            &gt; {ROLES[roleIdx]}
+          </span>
+          <span className="animate-blink mono" style={{color:"var(--cyber-cyan)", marginLeft:"2px"}}>_</span>
+        </div>
+
+        {/* CTAs */}
+        <div style={{display:"flex", gap:"1rem", justifyContent:"center", flexWrap:"wrap"}}>
+          <button className="cyber-btn filled"
+            onClick={() => document.getElementById("contact")?.scrollIntoView({behavior:"smooth"})}>
             INITIATE CONTACT
-          </motion.button>
-          <motion.button
-            onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-            className="cyber-btn px-8 py-3 text-lg font-medium text-white border-cyber-green hover:border-cyber-green/50"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
-          >
+          </button>
+          <button className="cyber-btn"
+            onClick={() => document.getElementById("projects")?.scrollIntoView({behavior:"smooth"})}>
             VIEW ARSENAL
-          </motion.button>
+          </button>
         </div>
       </div>
+
+      {/* Stats — bottom left */}
+      <div className="glass-panel" style={{
+        position:"absolute", bottom:"2rem", left:"2rem",
+        padding:"1.25rem 1.5rem", display:"flex", flexDirection:"column", gap:"0.75rem",
+        borderLeft:"2px solid var(--cyber-green)",
+      }}>
+        <div>
+          <p className="mono" style={{color:"var(--cyber-green)", fontSize:"1.1rem", fontWeight:700}}>
+            {stats.threats.toLocaleString()}
+          </p>
+          <p className="mono" style={{color:"rgba(255,255,255,0.4)", fontSize:"0.65rem", letterSpacing:"0.2em"}}>THREATS BLOCKED</p>
+        </div>
+        <div>
+          <p className="mono" style={{color:"var(--cyber-cyan)", fontSize:"1.1rem", fontWeight:700}}>
+            {stats.systems.toLocaleString()}
+          </p>
+          <p className="mono" style={{color:"rgba(255,255,255,0.4)", fontSize:"0.65rem", letterSpacing:"0.2em"}}>SYSTEMS MONITORED</p>
+        </div>
+        <div>
+          <p className="mono" style={{color:"var(--cyber-purple)", fontSize:"1.1rem", fontWeight:700}}>99.97%</p>
+          <p className="mono" style={{color:"rgba(255,255,255,0.4)", fontSize:"0.65rem", letterSpacing:"0.2em"}}>UPTIME</p>
+        </div>
+      </div>
+
+      {/* Fake terminal — bottom right */}
+      <div className="glass-panel mono" style={{
+        position:"absolute", bottom:"2rem", right:"2rem",
+        padding:"1rem 1.25rem", fontSize:"0.75rem", maxWidth:"280px",
+        borderLeft:"2px solid var(--cyber-cyan)",
+      }}>
+        <p style={{color:"rgba(255,255,255,0.4)", marginBottom:"0.5rem"}}>zoro@cyber-fortress:~$</p>
+        <p style={{color:"var(--cyber-green)"}}>{typed}<span className="animate-blink">█</span></p>
+        {typed === CMD && <p style={{color:"rgba(255,255,255,0.5)", marginTop:"0.25rem"}}>Starting network scan...</p>}
+      </div>
+
+      {/* Bottom gradient fade */}
+      <div style={{
+        position:"absolute", bottom:0, left:0, right:0, height:"120px",
+        background:"linear-gradient(transparent, #030303)", pointerEvents:"none",
+      }}/>
     </section>
   );
 }

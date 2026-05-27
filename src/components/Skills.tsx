@@ -1,83 +1,70 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-
-interface Skill {
-  name: string;
-  level: number;
-  color: string;
-}
+const SKILLS = [
+  {name:"Penetration Testing", pct:95}, {name:"Red Teaming", pct:90},
+  {name:"Malware Analysis", pct:85}, {name:"Cloud Security", pct:88},
+  {name:"Threat Intelligence", pct:82}, {name:"DevSecOps", pct:80},
+  {name:"Reverse Engineering", pct:78}, {name:"Incident Response", pct:85},
+  {name:"Python / Scripting", pct:92}, {name:"Network Security", pct:88},
+  {name:"SIEM / SOC", pct:83}, {name:"Zero Trust", pct:79},
+];
 
 export default function Skills() {
-  const [inView, setInView] = useState(false);
-  const ref = (node: HTMLDivElement | null) => {
-    if (node === null) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  };
-
-  const skills: Skill[] = [
-    { name: "Penetration Testing", level: 95, color: "cyber-green" },
-    { name: "Red Teaming", level: 90, color: "cyber-green" },
-    { name: "Malware Analysis", level: 85, color: "cyber-cyan" },
-    { name: "Cloud Security", level: 88, color: "cyber-cyan" },
-    { name: "Threat Intelligence", level: 82, color: "cyber-purple" },
-    { name: "DevSecOps", level: 80, color: "cyber-purple" },
-    { name: "Reverse Engineering", level: 78, color: "cyber-purple" },
-    { name: "Incident Response", level: 85, color: "cyber-cyan" },
-    { name: "Python Scripting", level: 92, color: "cyber-green" },
-    { name: "Network Security", level: 88, color: "cyber-cyan" },
-    { name: "SIEM SOC", level: 83, color: "cyber-purple" },
-    { name: "Zero Trust Architecture", level: 79, color: "cyber-purple" },
-  ];
+  const ref = useRef<HTMLElement>(null);
+  const [vis, setVis] = useState(false);
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => { if(e.isIntersecting) setVis(true); }, {threshold:0.1});
+    if(ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
 
   return (
-    <section id="skills" className="py-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <motion.h2 
-          className="text-3xl md:text-4xl font-bold text-center mb-16 text-white"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 20 }}
-          transition={{ duration: 0.6 }}
-          ref={ref}
-        >
-          CYBER EXPERTISE LAB
-        </motion.h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skills.map((skill, index) => (
-            <motion.div 
-              key={skill.name}
-              className="glass-panel rounded-xl p-6 hover:border-cyber-green/30 transition-all duration-300 cursor-pointer"
-              whileHover={{ y: -2 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 20 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-            >
-              <h3 className="text-xl font-bold text-white mb-4">{skill.name}</h3>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-gray-400">{skill.level}%</span>
-                <span className={`px-3 py-1 rounded-full text-xs font-mono ${skill.color === 'cyber-green' ? 'bg-cyber-green/20 text-cyber-green border border-cyber-green/30' : skill.color === 'cyber-cyan' ? 'bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/30' : 'bg-cyber-purple/20 text-cyber-purple border border-cyber-purple/30'}`}>
-                  {skill.color === 'cyber-green' ? 'EXPERT' : skill.color === 'cyber-cyan' ? 'ADVANCED' : 'PROFICIENT'}
-                </span>
+    <section id="skills" ref={ref} style={{padding:"6rem 1.5rem", background:"var(--cyber-dark)"}}>
+      <div style={{maxWidth:"1200px", margin:"0 auto"}}>
+        <p className="section-label">[ EXPERTISE ]</p>
+        <h2 className="section-title">CYBER EXPERTISE LAB</h2>
+        <div style={{display:"grid", gridTemplateColumns:"repeat(auto-fill, minmax(320px, 1fr))", gap:"1rem"}}>
+          {SKILLS.map((s, i) => {
+            const color = s.pct >= 90 ? "var(--cyber-green)" : s.pct >= 80 ? "var(--cyber-cyan)" : "var(--cyber-purple)";
+            const label = s.pct >= 90 ? "EXPERT" : s.pct >= 80 ? "ADVANCED" : "PROFICIENT";
+            return (
+              <div key={i} className="glass-panel" style={{
+                padding:"1.25rem 1.5rem",
+                border:"1px solid rgba(255,255,255,0.06)",
+                transition:"all 0.3s",
+                transitionDelay:`${i*40}ms`,
+                opacity: vis ? 1 : 0,
+                transform: vis ? "translateY(0)" : "translateY(20px)",
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLDivElement).style.borderColor = color;
+                (e.currentTarget as HTMLDivElement).style.boxShadow = `0 0 20px ${color}22`;
+                (e.currentTarget as HTMLDivElement).style.transform = "translateY(-2px)";
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.06)";
+                (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
+              }}>
+                <div style={{display:"flex", justifyContent:"space-between", marginBottom:"0.75rem"}}>
+                  <span className="mono" style={{color:"white", fontSize:"0.85rem"}}>{s.name}</span>
+                  <span className="mono" style={{color, fontSize:"0.7rem", border:`1px solid ${color}`, padding:"1px 6px"}}>{label}</span>
+                </div>
+                <div style={{display:"flex", alignItems:"center", gap:"0.75rem"}}>
+                  <div style={{flex:1, height:"3px", background:"rgba(255,255,255,0.08)", borderRadius:"2px"}}>
+                    <div style={{
+                      height:"3px", borderRadius:"2px", background:color,
+                      width: vis ? `${s.pct}%` : "0%",
+                      transition:`width 1s ease ${i*60}ms`,
+                      boxShadow:`0 0 6px ${color}`,
+                    }}/>
+                  </div>
+                  <span className="mono" style={{color, fontSize:"0.8rem", minWidth:"2.5rem"}}>{s.pct}%</span>
+                </div>
               </div>
-              <div className="w-full bg-gray-800 rounded-full h-2.5">
-                <motion.div 
-                  className={`h-full rounded-full ${skill.color === 'cyber-green' ? 'bg-cyber-green' : skill.color === 'cyber-cyan' ? 'bg-cyber-cyan' : 'bg-cyber-purple'}`}
-                  initial={{ width: "0%" }}
-                  animate={{ width: inView ? `${skill.level}%` : "0%" }}
-                  transition={{ duration: 1.5, delay: 0.3 + index * 0.1 }}
-                />
-              </div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
